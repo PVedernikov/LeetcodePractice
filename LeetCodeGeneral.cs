@@ -2860,6 +2860,97 @@ public class LeetCodeGeneral
     }
     #endregion
 
+    // 1094. Car Pooling
+    // There is a car with capacity empty seats. The vehicle only drives east (i.e., it cannot turn around and drive west).
+    // You are given the integer capacity and an array trips where trips[i] = [numPassengersi, fromi, toi]
+    // indicates that the ith trip has numPassengersi passengers and the locations to pick them up and drop them off are fromi and toi respectively.
+    // The locations are given as the number of kilometers due east from the car's initial location.
+    // Passengers are dropped off before new passengers are picked up at the same location.
+    // At every point along the route, the total number of passengers in the car must not exceed capacity.
+    // Return true if it is possible to pick up and drop off all passengers for all the given trips, or false otherwise.
+    #region 1094. Car Pooling
+    // Not canonical solution, but same complexity
+    public bool CarPooling(int[][] trips, int capacity)
+    {
+        var n = 0;
+        foreach (var t in trips)
+        {
+            n = Math.Max(n, t[2]);
+        }
+        n++;
+        var dst = new int[n];
+        foreach (var t in trips)
+        {
+            for (int i = t[1]; i < t[2]; i++)
+            {
+                dst[i] += t[0];
+            }
+        }
+
+        for (int i = 0; i < n; i++)
+        {
+            if (dst[i] > capacity) return false;
+        }
+
+        return true;
+    }
+
+    // Not optimal
+    public bool CarPooling_heap(int[][] trips, int capacity)
+    {
+        var heap = new PriorityQueue<int[], int>();
+        foreach (var t in trips)
+        {
+            heap.Enqueue(t, t[1]);
+        }
+
+        var p = new int[] { 0, 0, 0 };
+        while (heap.Count > 0)
+        {
+            var t = heap.Dequeue();
+            if (t[0] > capacity || p[0] > capacity) return false;
+            if (p[2] > t[1])
+            {
+                var a = p[1];
+                var b = t[1];
+                var c = Math.Min(p[2], t[2]);
+                var d = Math.Max(p[2], t[2]);
+                var i3num = p[2] < t[2] ? t[0] : p[0];
+
+                if (a != b)
+                {
+                    p = new int[] { p[0], a, b };
+                    if (b != c)
+                    {
+                        var i2 = new int[] { p[0] + t[0], b, c };
+                        heap.Enqueue(i2, i2[1]);
+                    }
+
+                }
+                else
+                {
+                    p = new int[] { p[0] + t[0], b, c };
+                }
+
+                if (c != d)
+                {
+                    var i3 = new int[] { i3num, c, d };
+                    heap.Enqueue(i3, i3[1]);
+                }
+            }
+            else
+            {
+                p = t;
+            }
+        }
+        return p[0] <= capacity;
+    }
+    #endregion
+
+    // 
+    #region
+    #endregion
+
     // 
     #region
     #endregion
