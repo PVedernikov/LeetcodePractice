@@ -2806,8 +2806,58 @@ public class LeetCodeGeneral
     }
     #endregion
 
-    // 
-    #region
+    // 2131. Longest Palindrome by Concatenating Two Letter Words
+    // You are given an array of strings words. Each element of words consists of two lowercase English letters.
+    // Create the longest possible palindrome by selecting some elements from words and concatenating them in any order. Each element can be selected at most once.
+    // Return the length of the longest palindrome that you can create. If it is impossible to create any palindrome, return 0.
+    // A palindrome is a string that reads the same forward and backward.
+    #region 2131. Longest Palindrome by Concatenating Two Letter Words
+    // TODO: Вместо словаря можно использовать int[26, 26]
+    public int LongestPalindrome(string[] words)
+    {
+        var fq = new Dictionary<(char a, char b), int>();
+        foreach (var w in words)
+        {
+            var a = w[0];
+            var b = w[1];
+            if (!fq.ContainsKey((a, b)))
+            {
+                fq[(a, b)] = 1;
+            }
+            else
+            {
+                fq[(a, b)]++;
+            }
+        }
+
+        var result = 0;
+        var addOne = 0;
+        foreach (var (a, b) in fq.Keys)
+        {
+            if (fq[(a, b)] == 0) continue;
+            if (a != b)
+            {
+                if (fq.ContainsKey((b, a)))
+                {
+                    var len = Math.Min(fq[(a, b)], fq[(b, a)]);
+                    result += 4 * len;
+                    fq[(b, a)] = 0;
+                }
+            }
+            else
+            {
+                if (addOne == 0)
+                {
+                    addOne += fq[(a, a)] % 2;
+                }
+
+                result += 2 * (fq[(a, a)] - fq[(a, a)] % 2);
+            }
+
+            fq[(a, b)] = 0;
+        }
+        return result + 2 * addOne;
+    }
     #endregion
 
     // 
