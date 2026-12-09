@@ -2947,8 +2947,49 @@ public class LeetCodeGeneral
     }
     #endregion
 
-    // 
-    #region
+    // 1926. Nearest Exit from Entrance in Maze
+    // You are given an m x n matrix maze (0-indexed) with empty cells (represented as '.') and walls (represented as '+').
+    // You are also given the entrance of the maze, where entrance = [entrancerow, entrancecol]
+    // denotes the row and column of the cell you are initially standing at.
+    // In one step, you can move one cell up, down, left, or right. You cannot step into a cell with a wall, and you cannot step outside the maze.
+    // Your goal is to find the nearest exit from the entrance. An exit is defined as an empty cell that is at the border of the maze.
+    // The entrance does not count as an exit.
+    // Return the number of steps in the shortest path from the entrance to the nearest exit, or -1 if no such path exists.
+    // BFS, O(m*n)
+    #region 1926. Nearest Exit from Entrance in Maze
+    public int NearestExit(char[][] maze, int[] entrance)
+    {
+        var m = maze.Length;
+        var n = maze[0].Length;
+        var dist = new int?[m, n];
+        dist[entrance[0], entrance[1]] = 0;
+        var dI = new int[] { 1, -1, 0, 0 };
+        var dJ = new int[] { 0, 0, 1, -1 };
+        var queue = new Queue<(int, int)>();
+        queue.Enqueue((entrance[0], entrance[1]));
+        while (queue.Count > 0)
+        {
+            var (i, j) = queue.Dequeue();
+            for (int d = 0; d < 4; d++)
+            {
+                var ii = i + dI[d];
+                var jj = j + dJ[d];
+                if (ii < 0 || ii >= m || jj < 0 || jj >= n || maze[ii][jj] == '+') continue; // вышли за границы, либо стена
+                if (dist[ii, jj].HasValue) continue;
+                dist[ii, jj] = dist[i, j] + 1;
+                if (ii == 0 || ii == m - 1 || jj == 0 || jj == n - 1)
+                {
+                    // если на границе, то это выход, возвращаем расстояние, т.к. расстояние от одного узла до другого ввсегда 1,
+                    // то BFS гарантирует, что это минимальное расстояние
+                    return dist[ii, jj].Value;
+                }
+
+                queue.Enqueue((ii, jj));
+            }
+        }
+
+        return -1;
+    }
     #endregion
 
     // 
