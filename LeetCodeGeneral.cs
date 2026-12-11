@@ -2992,6 +2992,33 @@ public class LeetCodeGeneral
     }
     #endregion
 
+    // 718. Maximum Length of Repeated Subarray
+    // Given two integer arrays nums1 and nums2, return the maximum length of a subarray that appears in both arrays.
+    // 
+    // Longest Common Substring, DP, O(m*n)
+    #region 718. Maximum Length of Repeated Subarray
+    public int FindLength(int[] nums1, int[] nums2)
+    {
+        var m = nums1.Length;
+        var n = nums2.Length;
+        var dp = new int[m + 1, n + 1];
+        var result = 0;
+        for (int i = 0; i < m; i++)
+        {
+            for (int j = 0; j < n; j++)
+            {
+                if (nums1[i] == nums2[j])
+                {
+                    dp[i + 1, j + 1] = dp[i, j] + 1;
+                    result = Math.Max(result, dp[i + 1, j + 1]);
+                }
+            }
+        }
+
+        return result;
+    }
+    #endregion
+
     // 
     #region
     #endregion
