@@ -3019,6 +3019,45 @@ public class LeetCodeGeneral
     }
     #endregion
 
+    // 881. Boats to Save People
+    // You are given an array people where people[i] is the weight of the ith person,
+    // and an infinite number of boats where each boat can carry a maximum weight of limit.
+    // Each boat carries at most two people at the same time, provided the sum of the weight of those people is at most limit.
+    // Return the minimum number of boats to carry every given person.
+    #region 881. Boats to Save People
+    public int NumRescueBoats(int[] people, int limit)
+    {
+        var n = people.Length;
+        var saved = new bool[n];
+        Array.Sort(people);
+        var result = 0;
+        for (int i = 0; i < n; i++)
+        {
+            if (saved[i]) continue;
+
+            for (int j = n - 1; j > i; j--) // TODO: этот перебор можно оптимизировать, идея: два указателя
+            {
+                if (saved[j]) continue;
+                if (people[i] + people[j] <= limit)
+                {
+                    saved[i] = true;
+                    saved[j] = true;
+                    result++;
+                    break;
+                }
+            }
+
+            if (!saved[i])
+            {
+                saved[i] = true;
+                result++;
+            }
+        }
+
+        return result;
+    }
+    #endregion
+
     // 
     #region
     #endregion
