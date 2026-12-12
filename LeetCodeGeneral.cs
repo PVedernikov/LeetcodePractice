@@ -3024,8 +3024,53 @@ public class LeetCodeGeneral
     // and an infinite number of boats where each boat can carry a maximum weight of limit.
     // Each boat carries at most two people at the same time, provided the sum of the weight of those people is at most limit.
     // Return the minimum number of boats to carry every given person.
+    // Greedy, two pointers, O(nlogn)
     #region 881. Boats to Save People
+    // Идея: самого тяжелого отправляем всегда, самого легкого садим всесте с ним, только если он помещается
     public int NumRescueBoats(int[] people, int limit)
+    {
+        var n = people.Length;
+        Array.Sort(people, (a, b) => b.CompareTo(a)); // сортируем в обратном порядке, тяжелые первые.
+        var result = 0;
+        var r = n - 1; // указатель на самого легкого человека
+        for (int l = 0; l <= r; l++)
+        {
+            if (people[l] + people[r] <= limit)
+            {
+                r--; // если помещается, то садим самого легкого вместе с тяжелым
+            }
+            result++;
+        }
+
+        return result;
+    }
+
+    public int NumRescueBoats_optimalButLessElegant(int[] people, int limit)
+    {
+        var n = people.Length;
+        var saved = new bool[n];
+        Array.Sort(people);
+        var result = 0;
+        var l = 0;
+        var r = n - 1;
+        while (l <= r)
+        {
+            if (people[l] + people[r] > limit)
+            {
+                r--;
+            }
+            else
+            {
+                l++;
+                r--;
+            }
+            result++;
+        }
+
+        return result;
+    }
+
+    public int NumRescueBoats_notOptimal(int[] people, int limit)
     {
         var n = people.Length;
         var saved = new bool[n];
