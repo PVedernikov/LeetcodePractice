@@ -3048,7 +3048,6 @@ public class LeetCodeGeneral
     public int NumRescueBoats_optimalButLessElegant(int[] people, int limit)
     {
         var n = people.Length;
-        var saved = new bool[n];
         Array.Sort(people);
         var result = 0;
         var l = 0;
