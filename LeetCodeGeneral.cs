@@ -3102,6 +3102,59 @@ public class LeetCodeGeneral
     }
     #endregion
 
+    // 986. Interval List Intersections
+    // You are given two lists of closed intervals, firstList and secondList, where firstList[i] = [starti, endi] and secondList[j] = [startj, endj].
+    // Each list of intervals is pairwise disjoint and in sorted order.
+    // Return the intersection of these two interval lists.
+    // A closed interval [a, b] (with a <= b) denotes the set of real numbers x with a <= x <= b.
+    // The intersection of two closed intervals is a set of real numbers that are either empty or represented as a closed interval.
+    // For example, the intersection of [1, 3] and [2, 4] is [2, 3].
+    #region 986. Interval List Intersections
+    public int[][] IntervalIntersection(int[][] firstList, int[][] secondList)
+    {
+        var m = firstList.Length;
+        var n = secondList.Length;
+        if (m == 0 || n == 0) return Array.Empty<int[]>();
+
+        var i = 0;
+        var j = 0;
+        var result = new List<int[]>();
+        while (i < m && j < n)
+        {
+            var a = firstList[i];
+            var b = secondList[j];
+            if (a[1] < b[0])
+            {
+                i++;
+                continue;
+            }
+            if (a[0] > b[1])
+            {
+                j++;
+                continue;
+            }
+            var res = new int[2];
+            res[0] = Math.Max(a[0], b[0]);
+            res[1] = Math.Min(a[1], b[1]);
+            result.Add(res);
+            if (a[1] < b[1])
+            {
+                i++;
+                // b[0] = res[1]; // optional
+                // b[1] = Math.Max(a[1], b[1]); // useless т.к. a[1] < b[1]
+            }
+            else
+            {
+                j++;
+                // a[0] = res[1]; // optional
+                // a[1] = Math.Max(a[1], b[1]); // useless т.к. a[1] >= b[1]
+            }
+        }
+
+        return result.ToArray();
+    }
+    #endregion
+
     // 
     #region
     #endregion
