@@ -3155,6 +3155,58 @@ public class LeetCodeGeneral
     }
     #endregion
 
+    // 1011. Capacity To Ship Packages Within D Days
+    // A conveyor belt has packages that must be shipped from one port to another within days days.
+    // The ith package on the conveyor belt has a weight of weights[i].
+    // Each day, we load the ship with packages on the conveyor belt (in the order given by weights).
+    // We may not load more weight than the maximum weight capacity of the ship.
+    // Return the least weight capacity of the ship that will result in all the packages on the conveyor belt being shipped within days days.
+    // Binary search
+    #region 1011. Capacity To Ship Packages Within D Days
+    public int ShipWithinDays(int[] weights, int days)
+    {
+        var n = weights.Length;
+        var l = 0;
+        var r = 0;
+        for (int i = 0; i < n; i++)
+        {
+            r += weights[i];
+        }
+        while (l < r)
+        {
+            var m = ((r - l) / 2) + l;
+            var d = 1;
+            var ship = 0;
+            for (int i = 0; i < n; i++)
+            {
+                if (weights[i] > m)
+                {
+                    d = int.MaxValue;
+                    break;
+                }
+                ship += weights[i];
+                if (ship > m)
+                {
+                    d++;
+                    ship = weights[i];
+                }
+
+                if (d > days) break;
+            }
+
+            if (d > days)
+            {
+                l = m + 1;
+            }
+            else
+            {
+                r = m;
+            }
+        }
+        return l;
+    }
+    #endregion
+
     // 
     #region
     #endregion
