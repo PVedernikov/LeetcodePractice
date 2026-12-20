@@ -3207,6 +3207,46 @@ public class LeetCodeGeneral
     }
     #endregion
 
+    // 863. All Nodes Distance K in Binary Tree
+    #region 863. All Nodes Distance K in Binary Tree
+    // Given the root of a binary tree, the value of a target node target, and an integer k,
+    // return an array of the values of all nodes that have a distance k from the target node.
+    // You can return the answer in any order.
+    // DFS + parent dictionary
+    public IList<int> DistanceK(TreeNode root, TreeNode target, int k)
+    {
+        var result = new List<int>();
+        var parent = new Dictionary<TreeNode, TreeNode>();
+        dfs1(root, null);
+        dfs2(target, 0, null);
+
+        return result;
+
+        void dfs2(TreeNode node, int dst, TreeNode prev)
+        {
+            if (node is null || dst > k) return;
+            if (dst == k)
+            {
+                result.Add(node.val);
+                return;
+            }
+
+            if (node.left != prev) dfs2(node.left, dst + 1, node);
+            if (node.right != prev) dfs2(node.right, dst + 1, node);
+            if (parent[node] != prev) dfs2(parent[node], dst + 1, node);
+        }
+
+        void dfs1(TreeNode node, TreeNode prev)
+        {
+            if (node is null) return;
+
+            parent[node] = prev;
+            dfs1(node.left, node);
+            dfs1(node.right, node);
+        }
+    }
+    #endregion
+
     // 
     #region
     #endregion
