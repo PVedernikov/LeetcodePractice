@@ -3247,6 +3247,77 @@ public class LeetCodeGeneral
     }
     #endregion
 
+    // 1642. Furthest Building You Can Reach
+    // You are given an integer array heights representing the heights of buildings, some bricks, and some ladders.
+    // You start your journey from building 0 and move to the next building by possibly using bricks or ladders.
+    // While moving from building i to building i+1 (0-indexed),
+    // - If the current building's height is greater than or equal to the next building's height, you do not need a ladder or bricks.
+    // - If the current building's height is less than the next building's height, you can either use one ladder or (h[i+1] - h[i]) bricks.
+    // Return the furthest building index (0-indexed) you can reach if you use the given ladders and bricks optimally.
+    // Greedy, priority queue
+    #region 1642. Furthest Building You Can Reach
+    public int FurthestBuilding(int[] heights, int bricks, int ladders)
+    {
+        var n = heights.Length;
+        var heap = new PriorityQueue<int, int>();
+        for (int i = 0; i < n - 1; i++)
+        {
+            var h = heights[i + 1] - heights[i];
+            if (h <= 0) continue;
+            heap.Enqueue(h, -h);
+
+            bricks -= h;
+            while (bricks < 0 && heap.Count > 0 && ladders > 0)
+            {
+                bricks += heap.Dequeue();
+                ladders--;
+            }
+            if (bricks < 0) return i;
+        }
+
+        return n - 1;
+    }
+    #endregion
+
+    // 901. Online Stock Span
+    // Design an algorithm that collects daily price quotes for some stock and returns the span of that stock's price for the current day.
+    // The span of the stock's price in one day is the maximum number of consecutive days (starting from that day and going backward)
+    // for which the stock price was less than or equal to the price of that day.
+    // - For example, if the prices of the stock in the last four days are [7,2,1,2] and the price of the stock today is 2,
+    //   then the span of today is 4 because starting from today, the price of the stock was less than or equal to 2 for 4 consecutive days.
+    // - Also, if the prices of the stock in the last four days is [7,34,1,2] and the price of the stock today is 8,
+    //   then the span of today is 3 because starting from today, the price of the stock was less than or equal 8 for 3 consecutive days.
+    //
+    // Implement the StockSpanner class:
+    // - StockSpanner() Initializes the object of the class.
+    // - int next(int price) Returns the span of the stock's price given that today's price is price.
+    #region 901. Online Stock Span
+    public class StockSpanner
+    {
+        private Stack<(int p, int i)> _stack;
+        private int _count = 0;
+
+        public StockSpanner()
+        {
+            _stack = new Stack<(int, int)>();
+        }
+
+        public int Next(int price)
+        {
+            while (_stack.Count > 0 && _stack.Peek().p <= price)
+            {
+                _stack.Pop();
+            }
+            _count++;
+            var result = _stack.Count > 0
+                ? _count - _stack.Peek().i
+                : _count;
+            _stack.Push((price, _count));
+            return result;
+        }
+    }
+    #endregion
+
     // 
     #region
     #endregion
