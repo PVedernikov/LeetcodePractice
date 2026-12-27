@@ -3318,8 +3318,75 @@ public class LeetCodeGeneral
     }
     #endregion
 
-    // 
-    #region
+    // 93. Restore IP Addresses
+    // A valid IP address consists of exactly four integers separated by single dots. Each integer is between 0 and 255 (inclusive) and cannot have leading zeros.
+    // - For example, "0.1.2.201" and "192.168.1.1" are valid IP addresses, but "0.011.255.245", "192.168.1.312" and "192.168@1.1" are invalid IP addresses.
+    // Given a string s containing only digits, return all possible valid IP addresses that can be formed by inserting dots into s.
+    // You are not allowed to reorder or remove any digits in s. You may return the valid IP addresses in any order.
+    #region 93. Restore IP Addresses
+    public IList<string> RestoreIpAddresses(string s)
+    {
+        var n = s.Length;
+        var result = new HashSet<string>();
+
+        dp(s.ToCharArray(), 4, "");
+
+        return result.ToArray();
+
+        void dp(char[] str, int dots, string ip)
+        {
+            if (dots <= 0)
+            {
+                if (str.Length == 0)
+                {
+                    result.Add(ip);
+                }
+                return;
+            }
+
+            var next1 = str.Take(1).ToArray();
+            if (isValid(next1))
+            {
+                var candidate = ip.Length > 0
+                    ? $"{ip}.{new string(next1)}"
+                    : new string(next1);
+                dp(str.Skip(1).ToArray(), dots - 1, candidate);
+            }
+            var next2 = str.Take(2).ToArray();
+            if (isValid(next2))
+            {
+                var candidate = ip.Length > 0
+                    ? $"{ip}.{new string(next2)}"
+                    : new string(next2);
+                dp(str.Skip(2).ToArray(), dots - 1, candidate);
+            }
+            var next3 = str.Take(3).ToArray();
+            if (isValid(next3))
+            {
+                var candidate = ip.Length > 0
+                    ? $"{ip}.{new string(next3)}"
+                    : new string(next3);
+                dp(str.Skip(3).ToArray(), dots - 1, candidate);
+            }
+        }
+
+        bool isValid(char[] str)
+        {
+            if (str.Length == 1) return true;
+            if (str.Length == 2 && str[0] > '0') return true;
+            if (str.Length == 3)
+            {
+                if (str[0] == '1') return true;
+                if (str[0] == '2')
+                {
+                    if (str[1] < '5') return true;
+                    if (str[1] == '5' && str[2] <= '5') return true;
+                }
+            }
+
+            return false;
+        }
+    }
     #endregion
 
     // 
