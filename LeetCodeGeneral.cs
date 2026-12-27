@@ -3389,6 +3389,76 @@ public class LeetCodeGeneral
     }
     #endregion
 
+    // 1319. Number of Operations to Make Network Connected
+    // There are n computers numbered from 0 to n - 1 connected by ethernet cables connections forming a network
+    // where connections[i] = [ai, bi] represents a connection between computers ai and bi.
+    // Any computer can reach any other computer directly or indirectly through the network.
+    // You are given an initial computer network connections.
+    // You can extract certain cables between two directly connected computers,
+    // and place them between any pair of disconnected computers to make them directly connected.
+    // Return the minimum number of times you need to do this in order to make all the computers connected. If it is not possible, return -1.
+    // DFS, component counting, компоненты связности
+    #region 1319. Number of Operations to Make Network Connected
+    // TODO: можно упростить, нам заранее известно количество соединений, если их меньше чем n-1, то соединить сеть невозможно
+    // А если их больше, то просто считаем количество компонент связности и возвращаем их количество минус один
+    public int MakeConnected(int n, int[][] connections)
+    {
+        var adj = new IList<int>[n];
+        foreach (var c in connections)
+        {
+            var a = c[0];
+            var b = c[1];
+            if (adj[a] is null) adj[a] = new List<int>();
+            if (adj[b] is null) adj[b] = new List<int>();
+            adj[a].Add(b);
+            adj[b].Add(a);
+        }
+
+        var compCount = 0;
+        var accessCables = 0;
+        var visited = new bool[n];
+        for (int i = 0; i < n; i++)
+        {
+            if (visited[i]) continue;
+
+            compCount++;
+            var connects = new HashSet<(int, int)>();
+            var nodes = new HashSet<int>();
+
+            var stack = new Stack<int>();
+            stack.Push(i);
+            while (stack.Count > 0)
+            {
+                var a = stack.Pop();
+                if (visited[a]) continue;
+                visited[a] = true;
+                nodes.Add(a);
+                if (adj[a] is null || adj[a].Count <= 0) continue;
+                foreach (var b in adj[a])
+                {
+                    if (!visited[b])
+                    {
+                        var aa = Math.Min(a, b);
+                        var bb = Math.Max(a, b);
+                        connects.Add((aa, bb));
+                        stack.Push(b);
+                    }
+                }
+            }
+
+            var aCables = connects.Count - nodes.Count + 1;
+            if (aCables > 0) accessCables += aCables;
+        }
+
+        if (accessCables >= compCount - 1)
+        {
+            return compCount - 1;
+        }
+
+        return -1;
+    }
+    #endregion
+
     // 
     #region
     #endregion
