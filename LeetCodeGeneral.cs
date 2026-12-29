@@ -3459,8 +3459,49 @@ public class LeetCodeGeneral
     }
     #endregion
 
-    // 
-    #region
+    // 2342. Max Sum of a Pair With Equal Sum of Digits
+    // You are given a 0-indexed array nums consisting of positive integers.
+    // You can choose two indices i and j, such that i != j, and the sum of digits of the number nums[i] is equal to that of nums[j].
+    // Return the maximum value of nums[i] + nums[j] that you can obtain over all possible indices i and j that satisfy the conditions.
+    // If no such pair of indices exists, return -1.
+    //
+    // Бля, хуй знает, без темы. Сложность O(n).
+    #region 2342. Max Sum of a Pair With Equal Sum of Digits
+    public int MaximumSum(int[] nums)
+    {
+        var n = nums.Length;
+        var cache = new Dictionary<int, int>();
+        var result = -1;
+        for (int i = 0; i < n; i++)
+        {
+            var sum = dSum(nums[i]);
+            if (!cache.ContainsKey(sum))
+            {
+                cache[sum] = nums[i];
+            }
+            else
+            {
+                var a = cache[sum];
+                var b = nums[i];
+                result = Math.Max(result, a + b);
+                cache[sum] = Math.Max(a, b);
+            }
+        }
+
+        return result;
+
+        int dSum(int a)
+        {
+            var num = a;
+            var sum = 0;
+            while (num > 0)
+            {
+                sum += num % 10;
+                num /= 10;
+            }
+            return sum;
+        }
+    }
     #endregion
 
     // 
