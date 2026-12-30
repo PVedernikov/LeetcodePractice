@@ -3536,6 +3536,49 @@ public class LeetCodeGeneral
     }
     #endregion
 
+    // 1109. Corporate Flight Bookings
+    // There are n flights that are labeled from 1 to n.
+    // You are given an array of flight bookings bookings, where bookings[i] = [firsti, lasti, seatsi] represents a booking for flights
+    // firsti through lasti (inclusive) with seatsi seats reserved for each flight in the range.
+    // Return an array answer of length n, where answer[i] is the total number of seats reserved for flight i.
+    //
+    // Разностная сумма, Difference Array, O(n + m)
+    #region 1109. Corporate Flight Bookings
+    // Naive solution, Not optimal
+    public int[] CorpFlightBookings_Naive(int[][] bookings, int n)
+    {
+        var result = new int[n];
+        foreach (var b in bookings)
+        {
+            for (int j = b[0] - 1; j < b[1]; j++)
+            {
+                result[j] += b[2];
+            }
+        }
+        return result;
+    }
+
+    // Optimal solution, O(n + m)
+    public int[] CorpFlightBookings(int[][] bookings, int n)
+    {
+        var add = new int[n];
+        foreach (var b in bookings)
+        {
+            add[b[0] - 1] += b[2];
+            if (b[1] < n)
+                add[b[1]] -= b[2];
+        }
+        var sum = 0;
+        var result = new int[n];
+        for (int i = 0; i < n; i++)
+        {
+            sum += add[i];
+            result[i] = sum;
+        }
+        return result;
+    }
+    #endregion
+
     // 
     #region
     #endregion
