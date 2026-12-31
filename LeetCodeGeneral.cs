@@ -3579,6 +3579,57 @@ public class LeetCodeGeneral
     }
     #endregion
 
+    // 1314. Matrix Block Sum
+    // Given a m x n matrix mat and an integer k, return a matrix answer where each answer[i][j] is the sum of all elements mat[r][c] for:
+    // 1) i - k <= r <= i + k,
+    // 2) j - k <= c <= j + k, and
+    // 3) (r, c) is a valid position in the matrix.
+    // Prefix Sum in matrix, O(m*n)
+    #region 1314. Matrix Block Sum
+    // Идея: считаем префиксную сумму, потом для каждой ячейки считаем сумму блока через префиксную сумму
+    public int[][] MatrixBlockSum(int[][] mat, int k)
+    {
+        var m = mat.Length;
+        var n = mat[0].Length;
+        var pref = new int[m + 1][];
+        for (int i = 0; i <= m; i++)
+        {
+            pref[i] = new int[n + 1];
+        }
+
+        for (int i = 1; i <= m; i++)
+        {
+            for (int j = 1; j <= n; j++)
+            {
+                var topLeft = pref[i - 1][j - 1];
+                var left = pref[i][j - 1];
+                var top = pref[i - 1][j];
+                pref[i][j] = mat[i - 1][j - 1] + left + top - topLeft;
+            }
+        }
+
+        var result = new int[m][];
+        for (int i = 0; i < m; i++)
+        {
+            result[i] = new int[n];
+            for (int j = 0; j < n; j++)
+            {
+                var iT = Math.Max(i - k, 0);
+                var jL = Math.Max(j - k, 0);
+                var iB = Math.Min(i + k + 1, m);
+                var jR = Math.Min(j + k + 1, n);
+                var topLeft = pref[iT][jL];
+                var left = pref[iB][jL];
+                var top = pref[iT][jR];
+                var rightBottom = pref[iB][jR];
+
+                result[i][j] = rightBottom - left - top + topLeft;
+            }
+        }
+        return result;
+    }
+    #endregion
+
     // 
     #region
     #endregion
